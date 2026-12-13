@@ -102,6 +102,9 @@ class VideoWindow:
         self.video_stream.set_error_callback(self.on_video_error)
         
         self.logger.info("Video window created")
+
+        if self.config.get('video', {}).get('auto_start_stream', False):
+            self.start_video_stream()
     
     def create_video_controls(self, parent):
         """Create video control panel"""
@@ -367,6 +370,11 @@ class VideoWindow:
             messagebox.showwarning("Recording", "Start video stream first")
             return
         
+        video_cfg = self.config.get('video') or {}
+        recording_dir = video_cfg.get('recording_directory', 'recordings')
+        codec_name = str(video_cfg.get('video_codec', 'mp4v'))
+        fps = float(video_cfg.get('frame_rate', 30.0))
+
         # Get save filename
         timestamp = time.strftime("%Y%m%d_%H%M%S")
         default_filename = f"flight_recording_{timestamp}.mp4"
@@ -374,6 +382,7 @@ class VideoWindow:
         filename = filedialog.asksaveasfilename(
             defaultextension=".mp4",
             filetypes=[("MP4 files", "*.mp4"), ("AVI files", "*.avi")],
+            initialdir=recording_dir,
             initialname=default_filename
         )
         
@@ -390,8 +399,8 @@ class VideoWindow:
             height, width = frame.shape[:2]
             
             # Initialize video writer
-            fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-            self.video_writer = cv2.VideoWriter(filename, fourcc, 30.0, (width, height))
+            fourcc = cv2.VideoWriter_fourcc(*codec_name)
+            self.video_writer = cv2.VideoWriter(filename, fourcc, fps, (width, height))
             
             if not self.video_writer.isOpened():
                 raise Exception("Failed to open video writer")
