@@ -36,7 +36,7 @@ class VideoWindow:
         self.on_stream_state_change = on_stream_state_change
         # Video components
         self.video_stream: Optional[VideoStream] = None
-        self.hud_overlay = HUDOverlay()
+        self.hud_overlay = HUDOverlay(self.config.get('hud'))
         
         # GUI components
         self.video_window: Optional[tk.Toplevel] = None
@@ -139,25 +139,25 @@ class VideoWindow:
         ttk.Label(controls_row2, text="HUD Elements:").pack(side=tk.LEFT, padx=5)
         
         # HUD element toggles
-        self.crosshair_var = tk.BooleanVar(value=True)
+        self.crosshair_var = tk.BooleanVar(value=self.hud_overlay.show_crosshair)
         crosshair_cb = ttk.Checkbutton(controls_row2, text="Crosshair", 
                                      variable=self.crosshair_var,
                                      command=lambda: self.hud_overlay.toggle_element('crosshair'))
         crosshair_cb.pack(side=tk.LEFT, padx=5)
         
-        self.telemetry_var = tk.BooleanVar(value=True)
+        self.telemetry_var = tk.BooleanVar(value=self.hud_overlay.show_telemetry)
         telemetry_cb = ttk.Checkbutton(controls_row2, text="Telemetry", 
                                      variable=self.telemetry_var,
                                      command=lambda: self.hud_overlay.toggle_element('telemetry'))
         telemetry_cb.pack(side=tk.LEFT, padx=5)
         
-        self.horizon_var = tk.BooleanVar(value=True)
+        self.horizon_var = tk.BooleanVar(value=self.hud_overlay.show_horizon)
         horizon_cb = ttk.Checkbutton(controls_row2, text="Horizon", 
                                    variable=self.horizon_var,
                                    command=lambda: self.hud_overlay.toggle_element('horizon'))
         horizon_cb.pack(side=tk.LEFT, padx=5)
         
-        self.compass_var = tk.BooleanVar(value=True)
+        self.compass_var = tk.BooleanVar(value=self.hud_overlay.show_compass)
         compass_cb = ttk.Checkbutton(controls_row2, text="Compass", 
                                    variable=self.compass_var,
                                    command=lambda: self.hud_overlay.toggle_element('compass'))
