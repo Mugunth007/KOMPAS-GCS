@@ -383,7 +383,7 @@ class VideoWindow:
             defaultextension=".mp4",
             filetypes=[("MP4 files", "*.mp4"), ("AVI files", "*.avi")],
             initialdir=recording_dir,
-            initialname=default_filename
+            initialfile=default_filename
         )
         
         if not filename:
