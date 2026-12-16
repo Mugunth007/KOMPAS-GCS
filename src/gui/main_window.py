@@ -441,7 +441,9 @@ class DroneControllerGUI:
         telemetry_frame.grid(row=2, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
 
         # Telemetry text area
-        self.telemetry_text = scrolledtext.ScrolledText(telemetry_frame, height=8, width=80)
+        # Wrap between words: at the default width the old setting split lines mid-word
+        # ("Distance b" / "elow: 10 cm"), which is hard to read (#4).
+        self.telemetry_text = scrolledtext.ScrolledText(telemetry_frame, height=8, width=80, wrap=tk.WORD)
         self.telemetry_text.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
 
         telemetry_frame.columnconfigure(0, weight=1)

@@ -50,6 +50,7 @@ hud:
 
 logging:
   level: "INFO"                     # DEBUG, INFO, WARNING, ERROR, CRITICAL
+                                    # advanced.enable_debug_mode: true overrides this with DEBUG
   save_flight_csv: true
 
 advanced:

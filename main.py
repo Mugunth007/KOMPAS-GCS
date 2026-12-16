@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from gui.main_window import DroneControllerGUI
-from utils.logger import setup_logging
+from utils.logger import level_from_config, setup_logging
 from config.settings import load_config
 
 SIM_ENV_VAR = "KOMPAS_SIMULATOR"
@@ -95,6 +95,9 @@ def main():
     try:
         # Load configuration
         config = load_config(args.config)
+        # The config carries logging.level and advanced.enable_debug_mode, and it is
+        # only known now, so apply it as soon as it is loaded.
+        setup_logging(log_level=level_from_config(config))
         logger.info("Configuration loaded successfully")
         
         sim_mode = simulator_requested(args, config)
