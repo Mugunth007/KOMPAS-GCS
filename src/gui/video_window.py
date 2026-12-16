@@ -380,6 +380,7 @@ class VideoWindow:
         timestamp = time.strftime("%Y%m%d_%H%M%S")
         default_filename = f"flight_recording_{timestamp}.mp4"
         
+        os.makedirs(recording_dir, exist_ok=True)
         filename = filedialog.asksaveasfilename(
             defaultextension=".mp4",
             filetypes=[("MP4 files", "*.mp4"), ("AVI files", "*.avi")],
