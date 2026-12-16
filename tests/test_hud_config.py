@@ -74,7 +74,14 @@ class HUDOverlayConfigTests(unittest.TestCase):
         })
         self.assertFalse(win.hud_overlay.show_crosshair)
         self.assertEqual(win.hud_overlay.text_color, (0, 0, 255))
-
+    
+    def test_default_config_warnings_are_red(self):
+        # The shipped defaults must give red warnings (BGR (0, 0, 255)).
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+        from config.settings import DEFAULT_CONFIG, load_config
+        self.assertEqual(HUDOverlay(DEFAULT_CONFIG["hud"]).warning_color, (0, 0, 255))
+        cfg_path = os.path.join(os.path.dirname(__file__), "..", "config", "drone_config.yaml")
+        self.assertEqual(HUDOverlay(load_config(cfg_path)["hud"]).warning_color, (0, 0, 255))
 
 if __name__ == "__main__":
     unittest.main()
